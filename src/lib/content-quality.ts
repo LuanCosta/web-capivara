@@ -6,6 +6,19 @@ const MIN_EXPLAIN_ITEMS = 3;
 export const articleWordCount = (content?: string) =>
   content?.trim() ? content.trim().split(/\s+/u).length : 0;
 
+/** Counts every editorial block rendered in the article, without counting UI labels. */
+export const editorialWordCount = (news: News) =>
+  articleWordCount(
+    [
+      news.content,
+      news.summary,
+      news.summaryAI,
+      ...(news.explain ?? []).flatMap((item) => [item.title, item.description]),
+    ]
+      .filter(Boolean)
+      .join(" "),
+  );
+
 /**
  * Conservative eligibility gate for search indexing and advertising.
  * It does not judge editorial quality; it prevents clearly thin records from
@@ -14,7 +27,7 @@ export const articleWordCount = (content?: string) =>
 export function isSubstantialNews(news: News) {
   return Boolean(
     news.sourceUrl &&
-      articleWordCount(news.content) >= MIN_ARTICLE_WORDS &&
+      editorialWordCount(news) >= MIN_ARTICLE_WORDS &&
       (news.explain?.length ?? 0) >= MIN_EXPLAIN_ITEMS,
   );
 }

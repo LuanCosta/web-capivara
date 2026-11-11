@@ -63,7 +63,7 @@ export default async function Detail({ params }: { params: Promise<{ id: string 
 
   return (
     <PageShell monetizable={substantial}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
+      {substantial && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />}
       <article className="news-detail-editorial">
         <header className="wrap news-detail-header">
           <Link className="article-back" href="/noticias"><ArrowLeft size={16} /> Todas as notícias</Link>
