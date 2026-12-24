@@ -36,24 +36,23 @@ export default async function Capivara({ searchParams }: { searchParams: Promise
 
   return (
     <PageShell>
-      <main className="capivara-vote-page">
+      <div className="capivara-vote-page">
         <section className="wrap capivara-vote-hero">
           <div className="capivara-vote-intro">
             <span className="kicker"><Vote size={15} /> DECISÕES PÚBLICAS</span>
-            <h1>O voto revela<br />a decisão.</h1>
+            <h1>Votações</h1>
             <p>Escolha um político e confira como ele votou nas propostas acompanhadas pelo Capivara, sempre com acesso à fonte oficial.</p>
             <small>Um voto específico não resume toda a atuação, opinião ou carreira de uma pessoa.</small>
           </div>
 
-          <aside className="capivara-vote-guide" aria-label="Como consultar uma votação">
-            <span>COMO CONSULTAR</span>
-            <h2>Da pessoa à decisão, sem complicação.</h2>
+          <details className="capivara-vote-guide">
+            <summary>Como consultar os votos</summary>
             <ol>
               <li><b>01</b><span><strong>Escolha o político</strong><small>Encontre um representante com registros disponíveis.</small></span></li>
               <li><b>02</b><span><strong>Pesquise a proposta</strong><small>Filtre por tema, identificação ou posição registrada.</small></span></li>
               <li><b>03</b><span><strong>Confira cada voto</strong><small>Leia o contexto e consulte a publicação oficial.</small></span></li>
             </ol>
-          </aside>
+          </details>
         </section>
 
         <section className="wrap capivara-vote-directory">
@@ -61,7 +60,7 @@ export default async function Capivara({ searchParams }: { searchParams: Promise
             <div>
               <span>VOTAÇÕES NOMINAIS</span>
               <h2>Quem você quer consultar?</h2>
-              <p>Selecione um nome para abrir as propostas e decisões disponíveis.</p>
+
             </div>
             <strong>{page.total} {page.total === 1 ? "político encontrado" : "políticos encontrados"}</strong>
           </header>
@@ -112,7 +111,7 @@ export default async function Capivara({ searchParams }: { searchParams: Promise
             {page.hasNext && page.nextOffset != null && <Link href={href(page.nextOffset)}>Próxima página <ArrowRight size={16} /></Link>}
           </nav>
         </section>
-      </main>
+      </div>
     </PageShell>
   );
 }

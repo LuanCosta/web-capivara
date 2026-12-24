@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, BookOpen, ExternalLink } from "lucide-react";
+import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
 import { notFound } from "next/navigation";
 import { ArticleContent } from "@/components/article-content";
 import { NewsQuestionPanel } from "@/components/news-question-panel";
@@ -73,11 +73,7 @@ export default async function Detail({ params }: { params: Promise<{ id: string 
               <h1>{news.title}</h1>
               <p>{news.summary}</p>
             </div>
-            <aside>
-              <span>LEIA COM CONTEXTO</span>
-              <BookOpen size={28} />
-              <p>O Capivara organiza os principais pontos, identifica a fonte e preserva o acesso à publicação original.</p>
-            </aside>
+
           </div>
         </header>
 

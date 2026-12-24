@@ -97,7 +97,7 @@ export function GoogleAnalytics({ measurementId }: { measurementId: string }) {
           <div>
             <strong>Podemos usar medição e publicidade?</strong>
             <p>
-              Sem sua autorização, a medição e os anúncios funcionam de forma limitada. Ao aceitar, você permite a medição completa e anúncios personalizados.{" "}
+              Aceitar permite medição completa e anúncios personalizados. Recusar limita os dois.{" "}
               <Link href="/politica-de-privacidade">Saiba mais</Link>
             </p>
           </div>

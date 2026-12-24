@@ -20,7 +20,7 @@ export default function Contato() {
 
   return (
     <PageShell>
-      <main className="contact-page">
+      <div className="contact-page">
         <section className="wrap contact-hero">
           <div className="contact-intro">
             <span className="kicker"><Newspaper size={15} /> PARTICIPE</span>
@@ -58,7 +58,7 @@ export default function Contato() {
             <p>As mensagens são lidas em dias úteis. Solicitações que envolvam correção editorial são verificadas antes de qualquer alteração.</p>
           </article>
         </section>
-      </main>
+      </div>
     </PageShell>
   );
 }

@@ -27,7 +27,7 @@ function RadarHero({ windowHours, calculatedAt, stale }: { windowHours?: number;
     <section className="wrap trending-radar-hero">
       <div className="trending-radar-copy">
         <span className="kicker"><TrendingUp size={15} /> RADAR POLÍTICO</span>
-        <h1>O que move<br />o debate.</h1>
+        <h1>Em alta</h1>
         <p>Temas, pessoas e acontecimentos mais presentes no noticiário brasileiro monitorado.</p>
         <div className="trending-caution">Presença no noticiário não significa aprovação, intenção de voto ou recomendação.</div>
       </div>
@@ -47,7 +47,7 @@ export default async function EmAlta() {
   } catch {
     return (
       <PageShell>
-        <main className="trending-radar-page">
+        <div className="trending-radar-page">
           <RadarHero />
           <section className="wrap trending-service-state">
             <div>
@@ -65,7 +65,7 @@ export default async function EmAlta() {
               </ol>
             </aside>
           </section>
-        </main>
+        </div>
       </PageShell>
     );
   }
@@ -76,7 +76,7 @@ export default async function EmAlta() {
 
   return (
     <PageShell>
-      <main className="trending-radar-page">
+      <div className="trending-radar-page">
         <RadarHero windowHours={data.windowHours} calculatedAt={data.calculatedAt} stale={data.stale} />
 
         <section className="wrap trending-topic-board">
@@ -93,7 +93,7 @@ export default async function EmAlta() {
         </section>
 
         {data.topics.length > 1 && <section className="wrap trending-sources"><header><span>LEITURA POR ASSUNTO</span><h2>Notícias que formam este radar</h2></header><div className="topic-grid">{data.topics.slice(1).map((topic) => <details className="discovery-card" key={topic.key}><summary><span><strong>{topic.title}</strong><small>{topic.mentions24h} notícias nas últimas {data.windowHours}h</small></span><TrendingUp size={19} /></summary><NewsList items={topic.news} /></details>)}</div></section>}
-      </main>
+      </div>
     </PageShell>
   );
 }

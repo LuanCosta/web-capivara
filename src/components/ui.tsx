@@ -1,27 +1,174 @@
+import { Wordmark } from "./wordmark";
 import Link from "next/link";
-import { ArrowRight, Bolt, Newspaper, Search, ShieldCheck, Sparkles, TrendingUp, Users } from "lucide-react";
+import {
+  ArrowRight,
+  Bolt,
+  Newspaper,
+  Search,
+  ShieldCheck,
+  Sparkles,
+  TrendingUp,
+  Users,
+} from "lucide-react";
 import type { Politician } from "@/lib/data";
 import { getPlayStoreUrl } from "@/lib/play-store";
 import { formatPoliticianRole } from "@/lib/politician";
 import { SiteNavigation } from "./site-navigation";
 export { NewsCard } from "./news-card";
 
-const logoShape="M25 1H30V2H34V3H37V4H39V5H40V6H41V7H43V9H44V10H45V11H43V12H42V13H41V14H39V15H37V14H36V13H35V12H33V11H30V10H25V11H22V12H20V13H19V14H18V15H17V17H16V21H15V23H16V27H17V29H18V30H19V31H21V32H22V33H27V34H28V33H32V32H34V31H35V30H36V29H37V28H39V29H40V30H41V31H43V32H44V33H45V34H44V35H43V36H42V37H41V38H40V39H38V40H36V41H34V42H21V41H18V40H17V39H15V38H14V37H13V36H12V35H11V34H10V33H9V31H8V29H7V25H6V19H7V15H8V13H9V11H10V10H11V9H12V8H13V7H14V6H15V5H16V4H18V3H21V2H25V1ZM95 2H119V3H122V4H124V5H125V6H126V7H127V9H128V11H129V14H130V17H129V21H128V23H127V25H126V26H125V27H123V28H121V29H106V21H118V20H120V18H121V14H120V12H119V11H104V41H103V42H95V2ZM135 2H143V42H135V41H134V3H135V2ZM147 2H157V4H158V5H159V7H160V9H161V11H162V13H163V15H164V17H165V19H166V21H167V23H168V24H169V26H170V25H171V24H172V22H173V20H174V18H175V17H176V15H177V13H178V11H179V10H180V8H181V6H182V4H183V3H184V2H193V4H192V6H191V7H190V9H189V11H188V13H187V15H186V16H185V18H184V20H183V21H182V23H181V25H180V27H179V28H178V30H177V32H176V34H175V35H174V37H173V39H172V40H171V42H170V43H169V42H168V40H167V38H166V36H165V34H164V33H163V31H162V29H161V27H160V26H159V24H158V22H157V20H156V18H155V16H154V15H153V13H152V11H151V9H150V7H149V5H148V4H147V2ZM230 2H252V3H255V4H257V5H258V6H259V7H260V8H261V10H262V14H263V17H262V21H261V23H260V24H259V25H258V26H257V27H255V28H253V29H254V30H255V32H256V33H257V34H258V35H259V37H260V38H261V39H262V41H263V42H253V41H252V40H251V39H250V37H249V36H248V35H247V34H246V32H245V31H244V30H243V29H239V42H230V2ZM68 3H70V5H71V7H72V8H73V10H74V12H75V14H76V15H77V17H78V19H79V21H80V23H81V25H82V26H83V28H84V30H85V32H86V34H87V35H88V37H89V39H90V41H91V42H81V40H80V38H79V37H78V35H77V33H76V31H75V29H74V27H73V25H72V24H71V22H70V20H68V21H67V23H66V25H65V27H64V29H63V30H62V32H61V34H60V36H59V37H58V39H57V41H56V42H47V40H48V38H49V36H50V34H51V33H52V31H53V29H54V27H55V26H56V24H57V22H58V20H59V19H60V17H61V15H62V13H63V12H64V10H65V8H66V6H67V4H68V3ZM203 3H205V5H206V6H207V8H208V10H209V12H208V14H207V15H206V17H205V19H204V20H203V22H202V24H201V26H200V27H199V29H198V31H197V33H196V35H195V36H194V38H193V40H192V42H182V41H183V39H184V37H185V35H186V34H187V32H188V30H189V28H190V26H191V25H192V23H193V21H194V19H195V17H196V16H197V14H198V12H199V10H200V8H201V7H202V5H203V3ZM288 3H289V4H290V6H291V8H292V10H293V11H294V13H295V15H296V17H297V19H298V21H299V23H300V25H301V27H302V28H303V30H304V32H305V34H306V36H307V38H308V40H309V42H300V41H299V39H298V37H297V35H296V34H295V32H294V30H293V28H292V26H291V24H290V22H289V20H288V19H287V17H286V15H285V13H284V9H285V8H286V6H287V4H288V3ZM240 11H239V21H251V20H252V19H253V18H254V14H253V12H252V11H240ZM281 15H282V16H283V18H284V20H285V22H286V25H285V27H284V29H283V31H282V32H281V34H280V36H279V38H278V40H277V41H276V42H267V40H268V38H269V36H270V35H271V33H272V31H273V29H274V28H275V26H276V24H277V22H278V20H279V19H280V17H281V15Z";
-const logoAccent="M210 15H211V16H212V18H213V19H214V21H215V23H216V25H217V27H218V28H219V30H220V32H221V34H222V35H223V37H224V39H225V41H226V42H217V41H216V39H215V37H214V35H213V34H212V32H211V30H210V28H209V27H208V25H207V23H206V22H207V20H208V18H209V17H210V15Z";
-
-export function Logo(){return <Link className="logo" href="/" aria-label="Capivara — Política e informação">
-  <svg className="logo-mark" viewBox="0 0 325 49" role="presentation" aria-hidden="true">
-    <path fill="currentColor" fillRule="evenodd" d={logoShape}/>
-    <path className="logo-accent" d={logoAccent}/>
-  </svg>
-  <small>POLÍTICA E INFORMAÇÃO</small>
-</Link>}
-export function Header(){return <header className="site-header"><div className="nav wrap"><Logo/><SiteNavigation/></div></header>}
-const playStoreUrl=getPlayStoreUrl(process.env.NEXT_PUBLIC_PLAY_STORE_URL);
-export function Footer(){return <footer><div className="wrap footer-grid"><div><Logo/><p>Política explicada sem complicação.</p><a className="footer-app-link" href={playStoreUrl} target="_blank" rel="noopener noreferrer">Também disponível para Android <ArrowRight size={14}/></a></div><div><b>Conteúdo</b><Link href="/noticias">Notícias</Link><Link href="/politicos">Políticos</Link><Link href="/meu-voto">Meu Voto</Link><Link href="/capivara">Capivara · Como votou</Link><Link href="/em-alta">Em alta</Link></div><div><b>Transparência</b><Link href="/politica-editorial">Política editorial</Link><Link href="/uso-de-ia">Uso de IA</Link><Link href="/politica-de-privacidade">Privacidade</Link><Link href="/contato">Contato</Link></div></div><div className="wrap copyright">© 2026 Capivara. Informação para entender, não para confundir.</div></footer>}
-export function AppButton({small=false}:{small?:boolean}){return <a className={`button ${small?'small':''}`} href={playStoreUrl} target="_blank" rel="noopener noreferrer">{small?"Ver app para Android":"Baixar para Android"}<ArrowRight size={17}/></a>}
-export function PageShell({children,monetizable=false}:{children:React.ReactNode;monetizable?:boolean}){return <><Header/><main data-adsense-content={monetizable?"true":undefined}>{children}</main><Footer/></>}
-export function Avatar({p}:{p:Politician}){return p.image?<span className="avatar photo" style={{backgroundImage:`url(${JSON.stringify(p.image)})`}}/>:<span className={`avatar a-${p.id}`}>{p.initials}</span>}
-export function PoliticianCard({p,rank}:{p:Politician;rank?:number}){return <Link href={`/politicos/${p.id}`} className="politician-card">{rank&&<strong className="rank">0{rank}</strong>}<Avatar p={p}/><div className="politician-info"><h3>{p.name}</h3><p><span className="party">{p.party}</span>{p.number&&<span className="politician-number">{p.number}</span>}</p><small>{formatPoliticianRole(p.role)}</small></div>{p.growth&&<strong className="growth"><TrendingUp size={16}/> {p.growth}%</strong>}<span className="card-arrow" aria-hidden="true"><ArrowRight size={17}/></span></Link>}
-export function SectionTitle({eyebrow,title,link}:{eyebrow?:string;title:string;link?:string}){return <div className="section-title"><div>{eyebrow&&<span>{eyebrow}</span>}<h2>{title}</h2></div>{link&&<Link href={link}>Ver tudo <ArrowRight size={16}/></Link>}</div>}
-export const featureIcons=[Sparkles,ShieldCheck,Bolt,Users,Newspaper,Search];
+export function Logo() {
+  return (
+    <Link
+      className="logo"
+      href="/"
+      aria-label="Capivara — Política e informação"
+    >
+      <Wordmark />
+    </Link>
+  );
+}
+export function Header() {
+  return (
+    <header className="site-header">
+      <div className="nav wrap">
+        <Logo />
+        <SiteNavigation />
+      </div>
+    </header>
+  );
+}
+const playStoreUrl = getPlayStoreUrl(process.env.NEXT_PUBLIC_PLAY_STORE_URL);
+export function Footer() {
+  return (
+    <footer className="site-footer">
+      <div className="wrap footer-grid">
+        <div>
+          <Logo />
+          <p>Política explicada sem complicação.</p>
+          <a
+            className="footer-app-link"
+            href={playStoreUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Também disponível para Android <ArrowRight size={14} />
+          </a>
+        </div>
+        <div>
+          <b>Conteúdo</b>
+          <Link href="/noticias">Notícias</Link>
+          <Link href="/politicos">Políticos</Link>
+          <Link href="/meu-voto">Meu Voto</Link>
+          <Link href="/capivara">Votações</Link>
+          <Link href="/em-alta">Em alta</Link>
+        </div>
+        <div>
+          <b>Transparência</b>
+          <Link href="/sobre">Sobre o Capivara</Link>
+          <Link href="/politica-editorial">Política editorial</Link>
+          <Link href="/uso-de-ia">Uso de IA</Link>
+          <Link href="/politica-de-privacidade">Privacidade</Link>
+          <Link href="/contato">Contato</Link>
+        </div>
+      </div>
+      <div className="wrap copyright">
+        © 2026 Capivara. Informação para entender, não para confundir.
+      </div>
+    </footer>
+  );
+}
+export function AppButton({ small = false }: { small?: boolean }) {
+  return (
+    <a
+      className={`button ${small ? "small" : ""}`}
+      href={playStoreUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      {small ? "Ver app para Android" : "Baixar para Android"}
+      <ArrowRight size={17} />
+    </a>
+  );
+}
+export function PageShell({
+  children,
+  monetizable = false,
+}: {
+  children: React.ReactNode;
+  monetizable?: boolean;
+}) {
+  return (
+    <>
+      <Header />
+      <main data-adsense-content={monetizable ? "true" : undefined}>
+        {children}
+      </main>
+      <Footer />
+    </>
+  );
+}
+export function Avatar({ p }: { p: Politician }) {
+  return p.image ? (
+    <span
+      className="avatar photo"
+      style={{ backgroundImage: `url(${JSON.stringify(p.image)})` }}
+    />
+  ) : (
+    <span className={`avatar a-${p.id}`}>{p.initials}</span>
+  );
+}
+export function PoliticianCard({ p, rank }: { p: Politician; rank?: number }) {
+  return (
+    <Link href={`/politicos/${p.id}`} className="politician-card">
+      {rank && <strong className="rank">0{rank}</strong>}
+      <Avatar p={p} />
+      <div className="politician-info">
+        <h3>{p.name}</h3>
+        <p>
+          <span className="party">{p.party}</span>
+          {p.number && <span className="politician-number">{p.number}</span>}
+        </p>
+        <small>{formatPoliticianRole(p.role)}</small>
+      </div>
+      {p.growth && (
+        <strong className="growth">
+          <TrendingUp size={16} /> {p.growth}%
+        </strong>
+      )}
+      <span className="card-arrow" aria-hidden="true">
+        <ArrowRight size={17} />
+      </span>
+    </Link>
+  );
+}
+export function SectionTitle({
+  eyebrow,
+  title,
+  link,
+}: {
+  eyebrow?: string;
+  title: string;
+  link?: string;
+}) {
+  return (
+    <div className="section-title">
+      <div>
+        {eyebrow && <span>{eyebrow}</span>}
+        <h2>{title}</h2>
+      </div>
+      {link && (
+        <Link href={link}>
+          Ver tudo <ArrowRight size={16} />
+        </Link>
+      )}
+    </div>
+  );
+}
+export const featureIcons = [
+  Sparkles,
+  ShieldCheck,
+  Bolt,
+  Users,
+  Newspaper,
+  Search,
+];
