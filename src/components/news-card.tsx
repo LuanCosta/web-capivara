@@ -27,9 +27,7 @@ export function NewsCard({
           <div className="news-summary">
             <InlineMarkdown content={item.summary} />
           </div>
-          <small>
-            {item.source} · {item.date}
-          </small>
+          <small>{item.date}</small>
         </div>
       </Link>
       {validFeedId && <FeedCardActions feedId={feedId} title={item.title} />}

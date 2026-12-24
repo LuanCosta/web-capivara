@@ -78,7 +78,6 @@ export function HomeNews({
                 <span className="beat">{main.category}</span>
                 <h1>{main.title}</h1>
                 <div className="byline">
-                  {main.source}
                   <Clock size={14} />
                   {main.date}
                 </div>

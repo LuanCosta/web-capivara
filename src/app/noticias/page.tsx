@@ -46,7 +46,7 @@ export default async function Noticias({
         <span className="kicker">FEED DO CAPIVARA</span>
         <h1>Notícias</h1>
         <p>
-          Busque por assunto, fonte ou palavra-chave nas notícias carregadas.
+          Busque por assunto ou palavra-chave nas notícias carregadas.
         </p>
       </section>
       <div className="wrap">

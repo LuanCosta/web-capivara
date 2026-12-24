@@ -429,9 +429,6 @@ body:has(
   font-weight: 490;
   color: #d7dfed;
 }
-.byline svg {
-  margin-left: 8px;
-}
 .spotlight-controls {
   position: absolute;
   inset: auto 30px 19px;
@@ -1020,8 +1017,7 @@ body:has(.consent-banner) .news-question-float {
 .news-detail-header .article-back {
   margin: 0 0 24px;
 }
-.detail-meta,
-.news-detail-source a {
+.detail-meta {
   display: flex;
   gap: 12px;
   align-items: center;
@@ -1056,40 +1052,42 @@ body:has(.consent-banner) .news-question-float {
 .news-detail-politicians {
   margin-block: 28px;
 }
-.news-detail-reading-grid {
-  display: grid;
-  grid-template-columns: 225px minmax(0, 1fr);
-  gap: 36px;
-  align-items: start;
-  margin-top: 36px;
+.news-detail-reading {
+  margin-top: clamp(20px, 4vw, 36px);
 }
-.news-detail-source {
-  padding: 20px;
-  font-size: 13px;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: var(--panel);
-  display: grid;
-  gap: 8px;
+.news-references {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-top: 30px;
+  padding: 14px 0;
+  border-block: 1px solid var(--line);
+}
+.news-references a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
   color: var(--muted);
+  font-size: 13px;
+  font-weight: 560;
 }
-.news-detail-source strong {
-  font-size: 18px;
-  color: white;
-}
-.news-detail-source a {
+.news-references a:first-child {
+  margin-right: auto;
   color: var(--accent);
-  font-weight: 650;
 }
-.news-detail-section-label,
-.news-detail-source > span {
+.news-references a:hover {
+  text-decoration: underline;
+}
+.news-detail-section-label {
   font-size: 11px;
   color: var(--accent);
   font-weight: 700;
   letter-spacing: 0.09em;
 }
 .news-detail-article {
-  margin: 0;
+  margin: 0 auto;
   min-width: 0;
   padding-bottom: 0;
 }
@@ -1652,7 +1650,6 @@ body:has(.consent-banner) .news-question-float {
 }
 @media (max-width: 810px) {
   .representatives-layout,
-  .news-detail-reading-grid,
   .trending-radar-hero,
   .trending-topic-board,
   .capivara-vote-hero,
@@ -1679,12 +1676,6 @@ body:has(.consent-banner) .news-question-float {
   }
   .representative-toolbar button {
     padding: 10px;
-  }
-  .news-detail-source {
-    gap: 4px;
-  }
-  .news-detail-reading-grid {
-    margin-top: 20px;
   }
   .my-vote-guide-steps {
     grid-template-columns: 1fr;

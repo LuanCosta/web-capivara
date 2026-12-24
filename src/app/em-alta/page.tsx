@@ -14,7 +14,7 @@ function NewsList({ items }: { items: DiscoveryNews[] }) {
       {items.map((news) => (
         <a href={news.link} target="_blank" rel="noopener noreferrer" key={news.id}>
           <strong>{news.title}</strong>
-          <span>{news.source} · {discoveryDate(news.publishedAt)}</span>
+          <span>{discoveryDate(news.publishedAt)} · Abrir publicação externa</span>
           <ExternalLink size={14} />
         </a>
       ))}

@@ -7,7 +7,7 @@ import { NewsQuestionPanel } from "@/components/news-question-panel";
 import { SafeAvatar } from "@/components/safe-avatar";
 import { PageShell } from "@/components/ui";
 import { getNewsById } from "@/lib/data";
-import { isSubstantialNews } from "@/lib/content-quality";
+import { articlePresentation, isSubstantialNews } from "@/lib/content-quality";
 
 const base = (process.env.NEXT_PUBLIC_SITE_URL || "https://usecapivara.com.br").replace(/\/$/, "");
 const isoDate = (value?: string) => {
@@ -45,6 +45,7 @@ export default async function Detail({ params }: { params: Promise<{ id: string 
   const canonical = `${base}/noticias/${encodeURIComponent(id)}`;
   const publishedTime = isoDate(news.publishedAt);
   const substantial = isSubstantialNews(news);
+  const {content, imageCredit, explanation} = articlePresentation(news);
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "NewsArticle",
@@ -69,7 +70,7 @@ export default async function Detail({ params }: { params: Promise<{ id: string 
           <Link className="article-back" href="/noticias"><ArrowLeft size={16} /> Todas as notícias</Link>
           <div className="news-detail-title-grid">
             <div>
-              <div className="detail-meta"><span className="tag">{news.category}</span><span>{news.source} · {news.date}</span></div>
+              <div className="detail-meta"><span className="tag">{news.category}</span><span>{news.date}</span></div>
               <h1>{news.title}</h1>
               <p>{news.summary}</p>
             </div>
@@ -77,7 +78,7 @@ export default async function Detail({ params }: { params: Promise<{ id: string 
           </div>
         </header>
 
-        {news.image && <figure className="wrap news-detail-media"><div style={{ backgroundImage: `url(${JSON.stringify(news.image)})` }} /><figcaption>Imagem associada à publicação de {news.source}</figcaption></figure>}
+        {news.image && <figure className="wrap news-detail-media"><div style={{ backgroundImage: `url(${JSON.stringify(news.image)})` }} />{imageCredit && <figcaption>{imageCredit}</figcaption>}</figure>}
 
         {Boolean(news.mentionedPoliticians?.length) && <section className="wrap mentioned-politicians news-detail-politicians" aria-labelledby="mentioned-politicians-title">
           <div className="mentioned-politicians-heading"><span>PERFIS RELACIONADOS</span><h2 id="mentioned-politicians-title">Políticos mencionados</h2></div>
@@ -88,24 +89,27 @@ export default async function Detail({ params }: { params: Promise<{ id: string 
           </Link>)}</div>
         </section>}
 
-        <div className={`wrap news-detail-reading-grid ${news.content ? "has-content" : "without-content"}`}>
-          <aside className="news-detail-source">
-            <span>FONTE DA MATÉRIA</span>
-            <strong>{news.source}</strong>
-            <small>{news.date}</small>
-            <p>{news.content
-              ? "O texto abaixo organiza o conteúdo publicado pela fonte identificada."
-              : "Esta notícia apresenta os pontos disponíveis na publicação identificada."}</p>
-            {news.sourceUrl && <a href={news.sourceUrl} target="_blank" rel="noopener noreferrer">Publicação original <ExternalLink size={14} /></a>}
-          </aside>
-
+        <div className="wrap news-detail-reading">
           <div className="article news-detail-article">
-            {news.content && <section className="article-content"><span className="news-detail-section-label">A NOTÍCIA</span><ArticleContent content={news.content} /></section>}
+            {content && <section className="article-content"><span className="news-detail-section-label">A NOTÍCIA</span><ArticleContent content={content} /></section>}
+            {!news.image && imageCredit && <small>{imageCredit}</small>}
 
-            <section className="capivara-explains">
-              <div className="explain-heading"><small><span>CAPIVARA EXPLICA</span><b aria-hidden="true">✦</b></small><h2>Os principais pontos, sem complicação</h2>{news.summaryAI && <p>{news.summaryAI}</p>}</div>
-              {news.explain?.length ? <div className="explain-list">{news.explain.map((item, index) => <div className="explain-item" key={`${item.position}-${item.title}`}><span>{index + 1}</span><div><h3>{item.title}</h3><p>{item.description}</p></div></div>)}</div> : <div className="explain"><h3>O que aconteceu</h3><p>{news.summaryAI || news.summary}</p></div>}
-            </section>
+            {(explanation || Boolean(news.explain?.length)) && <section className="capivara-explains">
+              <div className="explain-heading">
+                <small><span>CAPIVARA EXPLICA</span><b aria-hidden="true">✦</b></small>
+                <h2>Entenda o caso</h2>
+                {explanation && <p>{explanation}</p>}
+              </div>
+              {Boolean(news.explain?.length) && <div className="explain-list">
+                {news.explain?.map((item, index) => <div className="explain-item" key={`${item.position}-${item.title}`}><span>{index + 1}</span><div><h3>{item.title}</h3><p>{item.description}</p></div></div>)}
+              </div>}
+            </section>}
+
+            <div className="news-references">
+              {news.sourceUrl && <a href={news.sourceUrl} target="_blank" rel="noopener noreferrer">Consultar publicação original <ExternalLink size={14} /></a>}
+              <Link href="/uso-de-ia">Como usamos IA</Link>
+              <Link href="/contato">Sugerir correção</Link>
+            </div>
 
             <nav className="article-next"><div><small>CONTINUE NO CAPIVARA WEB</small><h2>Mais notícias, mais contexto.</h2><p>Acompanhe as últimas atualizações diretamente pelo navegador, em qualquer dispositivo.</p></div><Link className="button" href="/noticias">Ver últimas notícias</Link></nav>
           </div>
