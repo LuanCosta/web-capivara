@@ -1,6 +1,23 @@
-import { NextResponse } from "next/server";
-import { getTrending } from "@/lib/data";
+import { NextRequest, NextResponse } from "next/server";
+import { getHomeTrending } from "@/lib/trending-discovery";
 
-export async function GET(){
-  return NextResponse.json(await getTrending(),{headers:{"cache-control":"public, max-age=60, stale-while-revalidate=240"}});
+export async function GET(request: NextRequest) {
+  try {
+    const ranking = await getHomeTrending();
+    // Older home pages still expect a list of people.
+    return NextResponse.json(
+      request.nextUrl.searchParams.get("view") === "home"
+        ? ranking
+        : ranking.politicians,
+      { headers: { "Cache-Control": "public, max-age=60" } },
+    );
+  } catch {
+    return NextResponse.json(
+      { error: "Radar indisponível." },
+      {
+        status: 503,
+        headers: { "Cache-Control": "no-store" },
+      },
+    );
+  }
 }

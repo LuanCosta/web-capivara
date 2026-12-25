@@ -1,5 +1,6 @@
 import { AppButton, PageShell } from "@/components/ui";
-import { getNews, getTrending } from "@/lib/data";
+import { getNews } from "@/lib/data";
+import { getHomeTrending } from "@/lib/trending-discovery";
 import { DailySummaryLoader } from "@/components/daily-summary";
 import { HomeNews } from "@/components/home-news";
 import { HomeTrending } from "@/components/home-trending";
@@ -7,7 +8,7 @@ import { HomeTrending } from "@/components/home-trending";
 export const revalidate = 300;
 
 export default async function Home() {
-  const [news, trending] = await Promise.all([getNews(), getTrending()]);
+  const [news, trending] = await Promise.all([getNews(), getHomeTrending().catch(() => null)]);
   return (
     <PageShell>
       <HomeNews

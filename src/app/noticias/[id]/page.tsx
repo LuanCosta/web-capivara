@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
+import { ArrowLeft, ArrowRight, ExternalLink, History } from "lucide-react";
 import { notFound } from "next/navigation";
 import { ArticleContent } from "@/components/article-content";
 import { NewsQuestionPanel } from "@/components/news-question-panel";
+import { NewsTimeline } from "@/components/news-timeline";
 import { SafeAvatar } from "@/components/safe-avatar";
 import { PageShell } from "@/components/ui";
 import { getNewsById } from "@/lib/data";
@@ -70,7 +71,13 @@ export default async function Detail({ params }: { params: Promise<{ id: string 
           <Link className="article-back" href="/noticias"><ArrowLeft size={16} /> Todas as notícias</Link>
           <div className="news-detail-title-grid">
             <div>
-              <div className="detail-meta"><span className="tag">{news.category}</span><span>{news.date}</span></div>
+              <div className="detail-meta">
+                <span className="tag">{news.category}</span>
+                <span>{news.date}</span>
+                {Boolean(news.timeline?.length) && (
+                  <a href="#linha-do-tempo"><History size={15} aria-hidden="true" /> Linha do tempo</a>
+                )}
+              </div>
               <h1>{news.title}</h1>
               <p>{news.summary}</p>
             </div>
@@ -94,16 +101,22 @@ export default async function Detail({ params }: { params: Promise<{ id: string 
             {content && <section className="article-content"><span className="news-detail-section-label">A NOTÍCIA</span><ArticleContent content={content} /></section>}
             {!news.image && imageCredit && <small>{imageCredit}</small>}
 
-            {(explanation || Boolean(news.explain?.length)) && <section className="capivara-explains">
-              <div className="explain-heading">
-                <small><span>CAPIVARA EXPLICA</span><b aria-hidden="true">✦</b></small>
-                <h2>Entenda o caso</h2>
+            <NewsTimeline events={news.timeline} />
+
+            {(explanation || Boolean(news.explain?.length)) && (
+              <section className="capivara-explains" aria-labelledby="explainer-title">
+                <h2 id="explainer-title">Capivara <span>explica</span></h2>
                 {explanation && <p>{explanation}</p>}
-              </div>
-              {Boolean(news.explain?.length) && <div className="explain-list">
-                {news.explain?.map((item, index) => <div className="explain-item" key={`${item.position}-${item.title}`}><span>{index + 1}</span><div><h3>{item.title}</h3><p>{item.description}</p></div></div>)}
-              </div>}
-            </section>}
+                {news.explain?.map((item) => (
+                  <div className="explain-item" key={`${item.position}-${item.title}`}>
+                    <h3>{item.title}</h3>
+                    {item.description && <p>{item.description}</p>}
+                  </div>
+                ))}
+              </section>
+            )}
+
+            {validFeedId && <NewsQuestionPanel feedId={feedId} />}
 
             <div className="news-references">
               {news.sourceUrl && <a href={news.sourceUrl} target="_blank" rel="noopener noreferrer">Consultar publicação original <ExternalLink size={14} /></a>}
@@ -115,7 +128,6 @@ export default async function Detail({ params }: { params: Promise<{ id: string 
           </div>
         </div>
       </article>
-      {validFeedId && <NewsQuestionPanel feedId={feedId} />}
     </PageShell>
   );
 }
