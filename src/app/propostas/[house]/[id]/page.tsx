@@ -3,7 +3,8 @@ import { ArrowLeft,CheckCircle2,ExternalLink,Info,MinusCircle,XCircle } from "lu
 import { PageShell } from "@/components/ui";
 import { decisionTypeLabel,formatIsoDate,getProposalDetail,type VoteTotals } from "@/lib/representatives";
 
-const value=(number:number|null|undefined)=>number==null?"Indisponível":new Intl.NumberFormat("pt-BR").format(number);
+const countFormatter = new Intl.NumberFormat("pt-BR");
+const value=(number:number|null|undefined)=>number==null?"Indisponível":countFormatter.format(number);
 function Totals({totals}:{totals?:VoteTotals}){
   if(!totals||totals.source==="UNAVAILABLE"||totals.totalVotes==null)return <p className="data-unavailable"><Info size={17}/> O placar nominal não está disponível para esta votação.</p>;
   const denominator=totals.totalVotes||0;
@@ -14,7 +15,7 @@ export default async function Proposta({params}:{params:Promise<{house:string;id
   const {house,id}=await params;let proposal;
   try{proposal=await getProposalDetail(house,id)}catch{return <PageShell><section className="wrap page-hero"><h1>Proposta indisponível</h1><p>Não foi possível consultar os dados oficiais agora. Tente novamente mais tarde.</p></section></PageShell>}
   return <PageShell><article className="wrap proposal-detail">
-    <Link className="article-back" href="/capivara"><ArrowLeft size={16}/> Voltar para o Capivara</Link>
+    <Link prefetch={false} className="article-back" href="/capivara"><ArrowLeft size={16}/> Voltar para o Capivara</Link>
     <div className="proposal-title"><span>{house}</span><h1>{proposal.identification}</h1><p>{proposal.description}</p><small>Apresentada em {formatIsoDate(proposal.presentedOn)}</small>{proposal.source?.publicUrl&&<a href={proposal.source.publicUrl} target="_blank" rel="noopener noreferrer">Fonte oficial <ExternalLink size={14}/></a>}</div>
     <section><div className="section-title"><div><span>DECISÕES REGISTRADAS</span><h2>Votações desta proposta</h2><p className="section-helper">Cada card abaixo representa uma decisão diferente. Os placares não são somados entre etapas.</p></div></div>
       <div className="voting-detail-list">{proposal.votings.map((voting,index)=><article className="voting-detail" id={`votacao-${voting.id}`} key={voting.id}>

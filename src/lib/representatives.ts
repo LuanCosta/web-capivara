@@ -23,9 +23,8 @@ const territoryFallback:Territory[]=[{code:"BR",name:"Brasil",scope:"NATIONAL",o
 export const getTerritories=async()=>{try{return(await getJson<{territories:Territory[]}>("/representatives/territories")).territories}catch{return territoryFallback}};
 export async function getRepresentatives(params:{territory?:string;office?:string;query?:string;mode?:string;limit?:number;offset?:number}):Promise<RepresentativesPage>{const query=new URLSearchParams();if(params.territory)query.set("territory",params.territory);if(params.office)query.set("office",params.office);if(params.query)query.set("query",params.query.slice(0,100));if(params.mode)query.set("mode",params.mode);query.set("limit",String(params.limit??20));query.set("offset",String(params.offset??0));return getJson(`/representatives?${query}`)}
 export const getRepresentative=(id:string,mode?:string)=>getJson<RepresentativeProfile>(`/representatives/${encodeURIComponent(id)}${mode?`?mode=${encodeURIComponent(mode)}`:""}`);
-export async function getVoters(params:{party?:string;limit?:number;offset?:number}):Promise<VotersPage>{const query=new URLSearchParams({substantiveOnly:"true",limit:String(params.limit??20),offset:String(params.offset??0)});if(params.party)query.set("party",params.party);return getJson(`/representatives/voters?${query}`)}
-export async function getGroupedVotes(id:string,params:{position?:string;search?:string;limit?:number;offset?:number}):Promise<GroupedVotesPage>{const query=new URLSearchParams({substantiveOnly:"true",limit:String(params.limit??20),offset:String(params.offset??0)});if(params.position)query.set("position",params.position);if(params.search)query.set("search",params.search.slice(0,200));return getJson(`/representatives/${encodeURIComponent(id)}/votes/grouped?${query}`)}
-export const getProposalDetail=(house:string,id:string,votesOffset=0)=>getJson<ProposalDetail>(`/legislative/votings/${encodeURIComponent(house)}/${encodeURIComponent(id)}?substantiveOnly=true&limit=50&votesOffset=${votesOffset}`);
+// The view displays precomputed totals only. The minimum page size for individual votes is one.
+export const getProposalDetail=(house:string,id:string)=>getJson<ProposalDetail>(`/legislative/votings/${encodeURIComponent(house)}/${encodeURIComponent(id)}?substantiveOnly=true&limit=1&votesOffset=0`);
 
 export const officeName=(key?:string)=>({PRESIDENT:"Presidência",GOVERNOR:"Governador",SENATOR:"Senador",FEDERAL_DEPUTY:"Deputado federal",STATE_DEPUTY:"Deputado estadual",DISTRICT_DEPUTY:"Deputado distrital"}[key??""]??key??"Cargo não informado");
 export const decisionTypeLabel=(type?:string)=>({
@@ -36,4 +35,5 @@ export const decisionTypeLabel=(type?:string)=>({
   MOTION:"Requerimento",
   VETO:"Veto",
 }[type??""]??"Tipo de decisão não informado");
-export const formatIsoDate=(value?:string)=>{if(!value)return"Data não informada";const date=new Date(`${value}T12:00:00`);return Number.isNaN(date.valueOf())?value:new Intl.DateTimeFormat("pt-BR").format(date)};
+const dateFormatter = new Intl.DateTimeFormat("pt-BR");
+export const formatIsoDate=(value?:string)=>{if(!value)return"Data não informada";const date=new Date(`${value}T12:00:00`);return Number.isNaN(date.valueOf())?value:dateFormatter.format(date)};

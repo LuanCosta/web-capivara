@@ -77,7 +77,7 @@ export default async function Politicos({
         <span className="kicker">REPRESENTANTES</span>
         <div className="people-heading">
           <h1>Políticos</h1>
-          <Link href="/capivara">
+          <Link prefetch={false} href="/capivara">
             <Landmark size={17} /> Ver votações <ArrowRight size={15} />
           </Link>
         </div>

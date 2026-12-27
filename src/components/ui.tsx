@@ -19,6 +19,7 @@ export { NewsCard } from "./news-card";
 export function Logo() {
   return (
     <Link
+      prefetch={false}
       className="logo"
       href="/"
       aria-label="Capivara — Política e informação"
@@ -56,19 +57,19 @@ export function Footer() {
         </div>
         <div>
           <b>Conteúdo</b>
-          <Link href="/noticias">Notícias</Link>
-          <Link href="/politicos">Políticos</Link>
-          <Link href="/meu-voto">Meu Voto</Link>
-          <Link href="/capivara">Votações</Link>
-          <Link href="/em-alta">Em alta</Link>
+          <Link prefetch={false} href="/noticias">Notícias</Link>
+          <Link prefetch={false} href="/politicos">Políticos</Link>
+          <Link prefetch={false} href="/meu-voto">Meu Voto</Link>
+          <Link prefetch={false} href="/capivara">Votações</Link>
+          <Link prefetch={false} href="/em-alta">Em alta</Link>
         </div>
         <div>
           <b>Transparência</b>
-          <Link href="/sobre">Sobre o Capivara</Link>
-          <Link href="/politica-editorial">Política editorial</Link>
-          <Link href="/uso-de-ia">Uso de IA</Link>
-          <Link href="/politica-de-privacidade">Privacidade</Link>
-          <Link href="/contato">Contato</Link>
+          <Link prefetch={false} href="/sobre">Sobre o Capivara</Link>
+          <Link prefetch={false} href="/politica-editorial">Política editorial</Link>
+          <Link prefetch={false} href="/uso-de-ia">Uso de IA</Link>
+          <Link prefetch={false} href="/politica-de-privacidade">Privacidade</Link>
+          <Link prefetch={false} href="/contato">Contato</Link>
         </div>
       </div>
       <div className="wrap copyright">

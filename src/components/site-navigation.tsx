@@ -60,6 +60,7 @@ export function SiteNavigation() {
     return (
       <Link
         href={href}
+        prefetch={current === votes.href || href === votes.href ? false : null}
         key={href}
         className={href === myVote.href ? "ballot" : undefined}
         aria-current={current === href ? "page" : undefined}
